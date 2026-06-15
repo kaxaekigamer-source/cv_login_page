@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CVCraft AI — Sign in</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:    '#1a1a18',
+          dark:   '#181816',
+          cream:  '#eceae1',
+          field:  '#efece4',
+          fline:  '#e4e0d6',
+          greenbg:'#d6e8cf',
+          greenink:'#3a6b2e',
+          pill:   '#3a3936',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"','system-ui','sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>
+  *{font-family:'Plus Jakarta Sans',system-ui,sans-serif;}
+  .fade{animation:fade .4s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .spin{animation:sp .7s linear infinite;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+  .toast-in{animation:tin .3s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes tin{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:none;}}
+  .pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1) both;}
+  @keyframes pop{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+  .dots{background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1px);background-size:22px 22px;}
+  input:focus{outline:none;}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body class="bg-dark text-ink">
+
+<!-- ===== TOASTS ===== -->
+<div id="toasts" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 w-[330px] max-w-[90vw]"></div>
+
+<div class="min-h-screen grid lg:grid-cols-[43.5%_56.5%]">
+
+  <!-- ============ LEFT (dark) ============ -->
+  <section class="bg-dark text-white flex flex-col px-8 sm:px-12 py-9 gap-8 lg:gap-0">
+    <!-- brand -->
+    <div class="flex items-center gap-3">
+      <div class="w-[38px] h-[38px] rounded-[9px] bg-white text-ink grid place-items-center font-extrabold text-[15px] tracking-tight">CV</div>
+      <span class="font-bold text-[19px] tracking-tight">CVCraft AI</span>
+    </div>
+
+    <!-- hero -->
+    <div class="lg:my-auto">
+      <h1 class="text-[42px] sm:text-[56px] lg:text-[62px] font-bold leading-[1.0] tracking-[-0.02em] mb-7">
+        Your CV.<br>Tailored for every<br><span class="italic">role.</span>
+      </h1>
+      <p class="text-[#9c9a92] text-[17px] sm:text-[18px] leading-[1.55] max-w-[470px]">
+        Build a professional CV in minutes. Optimised for ATS systems at Google, TCS, NVIDIA, and 500+ companies.
+      </p>
+    </div>
+
+    <!-- footer -->
+    <div class="lg:mt-auto">
+      <div class="h-px bg-[#34332f] mb-6"></div>
+      <div class="flex flex-wrap gap-x-[54px] gap-y-5 mb-7">
+        <div>
+          <div class="text-[21px] font-bold tracking-tight">98%</div>
+          <div class="text-[#7e7c75] text-[13.5px] mt-0.5">ATS pass rate</div>
+        </div>
+        <div>
+          <div class="text-[21px] font-bold tracking-tight">7 Pro</div>
+          <div class="text-[#7e7c75] text-[13.5px] mt-0.5">Themes</div>
+        </div>
+        <div>
+          <div class="text-[21px] font-bold tracking-tight">10</div>
+          <div class="text-[#7e7c75] text-[13.5px] mt-0.5">Validation checks</div>
+        </div>
+      </div>
+      <div class="text-[#6c6a63] text-[11px] tracking-[1.4px] font-semibold mb-4">TRUSTED BY CANDIDATES AT</div>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="border border-pill text-[#cfcdc6] rounded-full px-4 py-[7px] text-[13.5px] font-medium">Google</span>
+        <span class="border border-pill text-[#cfcdc6] rounded-full px-4 py-[7px] text-[13.5px] font-medium">Amazon</span>
+        <span class="border border-pill text-[#cfcdc6] rounded-full px-4 py-[7px] text-[13.5px] font-medium">NVIDIA</span>
+        <span class="border border-pill text-[#cfcdc6] rounded-full px-4 py-[7px] text-[13.5px] font-medium">TCS</span>
+        <span class="border border-pill text-[#cfcdc6] rounded-full px-4 py-[7px] text-[13.5px] font-medium">Zomato</span>
+        <span class="border border-pill text-[#cfcdc6] rounded-full px-4 py-[7px] text-[13.5px] font-medium">OpenAI</span>
+        <span class="border border-pill text-[#cfcdc6] rounded-full px-4 py-[7px] text-[13.5px] font-medium">+500 more</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT (cream) ============ -->
+  <section class="bg-cream dots flex items-center justify-center p-6 sm:p-10">
+    <div class="w-full max-w-[430px]">
+      <div id="card" class="bg-white rounded-[22px] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.18)] p-8 sm:p-11 fade">
+
+        <!-- ---------- LOGIN / SIGNUP FORM WRAP ---------- -->
+        <div id="formWrap">
+          <span class="inline-block bg-greenbg text-greenink text-[11px] font-bold tracking-[1px] px-3.5 py-1.5 rounded-full mb-6">FREE TO START</span>
+          <h2 id="title" class="text-[34px] sm:text-[39px] font-bold tracking-[-0.03em] leading-none">Welcome back</h2>
+          <p id="subtitle" class="text-[#8b8b85] text-[15.5px] mt-2 mb-7">Sign in to access your CVs</p>
+
+          <!-- Google -->
+          <button type="button" id="googleBtn"
+            class="w-full flex items-center justify-center gap-3 bg-white border border-[#e6e2d8] rounded-xl py-3.5 text-[15.5px] font-semibold text-ink hover:bg-[#faf9f5] hover:border-[#d8d3c7] transition">
+            <svg class="w-[19px] h-[19px]" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span id="googleLabel">Continue with Google</span>
+          </button>
+
+          <!-- divider -->
+          <div class="flex items-center gap-3.5 my-[22px]">
+            <div class="flex-1 h-px bg-[#e7e3d9]"></div>
+            <span id="dividerText" class="text-[#9a978d] text-[13px] whitespace-nowrap">or sign in with email</span>
+            <div class="flex-1 h-px bg-[#e7e3d9]"></div>
+          </div>
+
+          <form id="authForm" novalidate class="space-y-[18px]">
+            <!-- Name (signup) -->
+            <div id="nameField" class="hidden">
+              <label class="block text-[14.5px] font-semibold mb-2">Full name</label>
+              <input id="fName" type="text" placeholder="Ada Lovelace"
+                class="w-full bg-field border border-fline rounded-[11px] px-4 py-3.5 text-[15px] placeholder:text-[#a8a59b] focus:border-[#bdb9ac] focus:ring-2 focus:ring-black/5 transition" />
+              <p class="err text-[12.5px] text-red-500 mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label class="block text-[14.5px] font-semibold mb-2">Email address</label>
+              <input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email"
+                class="w-full bg-field border border-fline rounded-[11px] px-4 py-3.5 text-[15px] placeholder:text-[#a8a59b] focus:border-[#bdb9ac] focus:ring-2 focus:ring-black/5 transition" />
+              <p class="err text-[12.5px] text-red-500 mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-[14.5px] font-semibold">Password</label>
+                <button type="button" id="forgotBtn" class="text-[12.5px] font-semibold text-greenink hover:underline">Forgot password?</button>
+              </div>
+              <div class="relative">
+                <input id="fPass" type="password" placeholder="••••••••" autocomplete="current-password"
+                  class="w-full bg-field border border-fline rounded-[11px] px-4 py-3.5 pr-12 text-[15px] placeholder:text-[#a8a59b] focus:border-[#bdb9ac] focus:ring-2 focus:ring-black/5 transition" />
+                <button type="button" id="togglePass" aria-label="Show password"
+                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9a978d] hover:text-ink transition">
+                  <svg id="eyeOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S5.5 5.5 12 5.5 21.5 12 21.5 12 18.5 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg id="eyeClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 10.6a3 3 0 004.2 4.2M9.9 5.1A9.5 9.5 0 0112 5c6.5 0 9.5 6.5 9.5 6.5a16 16 0 01-2.4 3.3M6.1 6.1A16 16 0 002.5 12S5.5 18.5 12 18.5c1 0 1.9-.2 2.7-.4"/></svg>
+                </button>
+              </div>
+              <p class="err text-[12.5px] text-red-500 mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Confirm (signup) -->
+            <div id="confirmField" class="hidden">
+              <label class="block text-[14.5px] font-semibold mb-2">Confirm password</label>
+              <input id="fConfirm" type="password" placeholder="••••••••"
+                class="w-full bg-field border border-fline rounded-[11px] px-4 py-3.5 text-[15px] placeholder:text-[#a8a59b] focus:border-[#bdb9ac] focus:ring-2 focus:ring-black/5 transition" />
+              <p class="err text-[12.5px] text-red-500 mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Submit -->
+            <button id="submitBtn" type="submit"
+              class="w-full bg-ink hover:bg-black text-white font-semibold rounded-xl py-[15px] text-[16px] flex items-center justify-center gap-2 transition active:translate-y-px disabled:opacity-70 !mt-6">
+              <span id="spinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full spin"></span>
+              <span id="submitLabel">Sign in&nbsp;→</span>
+            </button>
+          </form>
+
+          <p class="text-center text-[15px] text-[#444] mt-5">
+            <span id="switchPrompt">Don't have an account?</span>
+            <button id="switchBtn" class="font-semibold text-ink hover:underline ml-1">Sign up</button>
+          </p>
+
+          <p class="text-center text-[12.5px] text-[#a8a59b] mt-6">
+            By continuing you agree to our <a href="#" class="text-[#6f6c64] hover:underline">Terms</a> and <a href="#" class="text-[#6f6c64] hover:underline">Privacy Policy</a>
+          </p>
+        </div>
+
+        <!-- ---------- SUCCESS SCREEN ---------- -->
+        <div id="successScreen" class="hidden text-center py-6">
+          <div class="pop w-20 h-20 rounded-full bg-greenbg grid place-items-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-greenink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h2 class="text-[30px] font-bold tracking-[-0.02em]">Login successful!</h2>
+          <p id="successSub" class="text-[#8b8b85] text-[15.5px] mt-2 mb-8">You're all set. Welcome to CVCraft AI.</p>
+          <button id="dashBtn" class="w-full bg-ink hover:bg-black text-white font-semibold rounded-xl py-[15px] text-[16px] transition active:translate-y-px">Go to Dashboard&nbsp;→</button>
+          <button id="backToLogin" class="mt-4 text-[14px] font-semibold text-[#6f6c64] hover:underline">Back to sign in</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FORGOT PASSWORD MODAL ===== -->
+<div id="forgotModal" class="hidden fixed inset-0 z-[90] items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+  <div class="bg-white rounded-[20px] shadow-2xl w-full max-w-[380px] p-7 fade">
+    <div class="flex items-start justify-between">
+      <div>
+        <h3 class="text-[19px] font-bold">Reset password</h3>
+        <p class="text-[14px] text-[#8b8b85] mt-1">We'll send a reset link to your email.</p>
+      </div>
+      <button id="closeForgot" class="text-[#a8a59b] hover:text-ink text-2xl leading-none">&times;</button>
+    </div>
+    <form id="forgotForm" novalidate class="mt-5 space-y-4">
+      <div>
+        <label class="block text-[14px] font-semibold mb-2">Email address</label>
+        <input id="forgotEmail" type="email" placeholder="you@example.com"
+          class="w-full bg-field border border-fline rounded-[11px] px-4 py-3 text-[15px] placeholder:text-[#a8a59b] focus:border-[#bdb9ac] focus:ring-2 focus:ring-black/5 transition" />
+        <p id="forgotErr" class="text-[12.5px] text-red-500 mt-1.5 hidden"></p>
+      </div>
+      <button type="submit" class="w-full bg-ink hover:bg-black text-white font-semibold rounded-xl py-3 transition">Send reset link</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ===================== TOASTS ===================== */
+function toast(msg, type='success'){
+  const wrap=document.getElementById('toasts');
+  const accent={success:'border-greenink text-greenink',error:'border-red-500 text-red-600',info:'border-ink text-ink'}[type];
+  const icon={
+    success:'<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>',
+    error:'<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>',
+    info:'<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01"/>'
+  }[type];
+  const t=document.createElement('div');
+  t.className=`toast-in bg-white shadow-lg rounded-xl border-l-4 ${accent} px-4 py-3 flex items-center gap-3`;
+  t.innerHTML=`<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${icon}</svg><span class="text-[14px] font-medium text-ink">${msg}</span>`;
+  wrap.appendChild(t);
+  setTimeout(()=>{t.style.transition='opacity .3s,transform .3s';t.style.opacity='0';t.style.transform='translateX(40px)';setTimeout(()=>t.remove(),300);},3000);
+}
+
+/* ===================== MODE TOGGLE ===================== */
+let mode='login';
+const $=id=>document.getElementById(id);
+function setMode(m){
+  mode=m;
+  const signup = m==='signup';
+  $('nameField').classList.toggle('hidden',!signup);
+  $('confirmField').classList.toggle('hidden',!signup);
+  $('title').textContent = signup?'Create account':'Welcome back';
+  $('subtitle').textContent = signup?'Sign up to start building your CV':'Sign in to access your CVs';
+  $('googleLabel').textContent = signup?'Sign up with Google':'Continue with Google';
+  $('dividerText').textContent = signup?'or sign up with email':'or sign in with email';
+  $('submitLabel').innerHTML = signup?'Create account&nbsp;→':'Sign in&nbsp;→';
+  $('switchPrompt').textContent = signup?'Already have an account?':"Don't have an account?";
+  $('switchBtn').textContent = signup?'Sign in':'Sign up';
+  clearErrors();
+}
+$('switchBtn').addEventListener('click',()=>setMode(mode==='login'?'signup':'login'));
+
+/* ===================== SHOW / HIDE PASSWORD ===================== */
+$('togglePass').addEventListener('click',()=>{
+  const inp=$('fPass'),o=$('eyeOpen'),c=$('eyeClosed');
+  if(inp.type==='password'){inp.type='text';o.classList.add('hidden');c.classList.remove('hidden');}
+  else{inp.type='password';o.classList.remove('hidden');c.classList.add('hidden');}
+});
+
+/* ===================== VALIDATION HELPERS ===================== */
+function clearErrors(){document.querySelectorAll('.err').forEach(e=>{e.classList.add('hidden');e.textContent='';});
+  document.querySelectorAll('#authForm input').forEach(i=>i.classList.remove('border-red-400'));}
+function showErr(input,msg){
+  const p=input.closest('div').parentElement.querySelector('.err') || input.closest('div').querySelector('.err');
+  if(p){p.textContent=msg;p.classList.remove('hidden');}
+  input.classList.add('border-red-400');
+  input.addEventListener('input',()=>input.classList.remove('border-red-400'),{once:true});
+}
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+/* ===================== SUBMIT ===================== */
+$('authForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  clearErrors();
+  const email=$('fEmail'),pass=$('fPass');
+  let ok=true;
+
+  if(mode==='signup'){
+    const name=$('fName'),confirm=$('fConfirm');
+    if(!name.value.trim()){showErr(name,'Please enter your name');ok=false;}
+    if(!validEmail(email.value)){showErr(email,'Enter a valid email address');ok=false;}
+    if(pass.value.length<6){showErr(pass,'Password must be at least 6 characters');ok=false;}
+    if(confirm.value!==pass.value || !confirm.value){showErr(confirm,'Passwords do not match');ok=false;}
+    if(!ok)return;
+    setLoading(true,'Creating account...');
+    setTimeout(()=>{
+      setLoading(false);
+      setMode('login');
+      $('fPass').value='';$('fConfirm').value='';
+      toast('Account created! Please sign in.','success');
+    },1400);
+  } else {
+    if(!validEmail(email.value)){showErr(email,'Enter a valid email address');ok=false;}
+    if(pass.value.length<6){showErr(pass,'Password must be at least 6 characters');ok=false;}
+    if(!ok)return;
+    setLoading(true,'Signing in...');
+    setTimeout(()=>{
+      setLoading(false);
+      showSuccess(email.value.split('@')[0]);
+    },1300);
+  }
+});
+
+function setLoading(on,label){
+  const btn=$('submitBtn');
+  btn.disabled=on;
+  $('spinner').classList.toggle('hidden',!on);
+  if(on){btn._old=$('submitLabel').innerHTML;$('submitLabel').textContent=label;}
+  else{$('submitLabel').innerHTML=btn._old||'Sign in&nbsp;→';}
+}
+
+/* ===================== SUCCESS SCREEN ===================== */
+function showSuccess(name){
+  $('formWrap').classList.add('hidden');
+  const s=$('successScreen');
+  s.classList.remove('hidden');
+  s.classList.add('fade');
+  const first=name?name.replace(/[._-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'there';
+  $('successSub').textContent=`You're all set, ${first}. Welcome to CVCraft AI.`;
+  toast('Signed in successfully!','success');
+}
+$('backToLogin').addEventListener('click',()=>{
+  $('successScreen').classList.add('hidden');
+  $('formWrap').classList.remove('hidden');
+  $('formWrap').classList.add('fade');
+  setMode('login');
+});
+$('dashBtn').addEventListener('click',()=>toast('Demo: the dashboard is not part of this page.','info'));
+
+/* ===================== GOOGLE ===================== */
+$('googleBtn').addEventListener('click',()=>{
+  toast('Demo: Google sign-in would open here','info');
+  const btn=$('googleBtn');btn.disabled=true;btn.classList.add('opacity-70');
+  setTimeout(()=>{btn.disabled=false;btn.classList.remove('opacity-70');showSuccess('Google User');},1300);
+});
+
+/* ===================== FORGOT PASSWORD ===================== */
+$('forgotBtn').addEventListener('click',()=>{
+  const m=$('forgotModal');m.classList.remove('hidden');m.classList.add('flex');
+  $('forgotEmail').value=$('fEmail').value;
+});
+function closeForgot(){const m=$('forgotModal');m.classList.add('hidden');m.classList.remove('flex');$('forgotErr').classList.add('hidden');}
+$('closeForgot').addEventListener('click',closeForgot);
+$('forgotModal').addEventListener('click',e=>{if(e.target.id==='forgotModal')closeForgot();});
+$('forgotForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=$('forgotEmail'),err=$('forgotErr');
+  if(!validEmail(em.value)){err.textContent='Enter a valid email address';err.classList.remove('hidden');return;}
+  closeForgot();
+  toast('Reset link sent to '+em.value,'success');
+});
+</script>
+</body>
+</html>
